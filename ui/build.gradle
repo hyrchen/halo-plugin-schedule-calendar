@@ -5,6 +5,10 @@ plugins {
 
 group 'run.halo.schedule.calendar.ui'
 
+node {
+    pnpmVersion = '9.15.9'
+}
+
 tasks.named('pnpmInstall') {
     doNotTrackState('pnpm creates symlink-heavy node_modules trees that Gradle 9.4 cannot snapshot reliably.')
 }
