@@ -1878,22 +1878,24 @@ watch([weekViewMode, currentWeekStart, entries, loading, viewportWidth], () => {
 
 <template>
   <VPageShell class="schedule-view">
-    <VPageHeader title="日程日历">
-      <template #icon>
-        <IconCalendar class="mr-2 h-5 w-5" />
-      </template>
-      <template #actions>
-        <VButton @click="copyPublicIcalLink">
-          复制订阅链接
-        </VButton>
-        <VButton color="secondary" @click="openPublicPage">
-          <template #icon>
-            <IconExternalLinkLine />
-          </template>
-          打开前台页面
-        </VButton>
-      </template>
-    </VPageHeader>
+    <template #header>
+      <VPageHeader title="日程日历">
+        <template #icon>
+          <IconCalendar class="mr-2 h-5 w-5" />
+        </template>
+        <template #actions>
+          <VButton @click="copyPublicIcalLink">
+            复制订阅链接
+          </VButton>
+          <VButton color="secondary" @click="openPublicPage">
+            <template #icon>
+              <IconExternalLinkLine />
+            </template>
+            打开前台页面
+          </VButton>
+        </template>
+      </VPageHeader>
+    </template>
 
     <div class="page-body">
       <VAlert
@@ -2625,16 +2627,12 @@ watch([weekViewMode, currentWeekStart, entries, loading, viewportWidth], () => {
 
 <style scoped lang="scss">
 @layer halo-plugins.schedule-calendar {
-.schedule-view {
-  padding: 0;
-}
-
 .page-body {
   position: relative;
   z-index: 0;
-  padding-left: 20px !important;
-  padding-right: 20px !important;
-  padding-bottom: 20px !important;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
 }
 
 .page-alert,
@@ -2642,7 +2640,6 @@ watch([weekViewMode, currentWeekStart, entries, loading, viewportWidth], () => {
 .section-card {
   position: relative;
   z-index: 0;
-  margin-top: 16px;
 }
 
 .week-toolbar {
@@ -3266,15 +3263,7 @@ watch([weekViewMode, currentWeekStart, entries, loading, viewportWidth], () => {
 
 @media (max-width: 960px) {
   .page-body {
-    padding-left: 16px !important;
-    padding-right: 16px !important;
-    padding-bottom: 16px !important;
-  }
-
-  .page-alert,
-  .overview-card,
-  .section-card {
-    margin-top: 12px;
+    gap: 12px;
   }
 
   .week-toolbar {
@@ -3474,12 +3463,6 @@ watch([weekViewMode, currentWeekStart, entries, loading, viewportWidth], () => {
 
   .schedule-view {
     font-size: 14px;
-  }
-
-  .page-body {
-    padding-left: 12px !important;
-    padding-right: 12px !important;
-    padding-bottom: calc(76px + env(safe-area-inset-bottom, 0px)) !important;
   }
 
   .calendar-grid {
