@@ -1,6 +1,6 @@
 import { fileURLToPath, URL } from 'url'
 
-import { viteConfig } from '@halo-dev/ui-plugin-bundler-kit'
+import { viteConfig } from '@halo-dev/ui-plugin-bundler-kit/vite'
 import { configDefaults } from 'vitest/config'
 
 // For more info,

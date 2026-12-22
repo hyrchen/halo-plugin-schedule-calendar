@@ -1,4 +1,4 @@
-import { definePlugin } from '@halo-dev/console-shared'
+import { definePlugin } from '@halo-dev/ui-shared'
 import HomeView from './views/HomeView.vue'
 import BackupTab from './views/BackupTab.vue'
 import { IconCalendar } from '@halo-dev/components'

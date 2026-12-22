@@ -5,7 +5,7 @@
 </div>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/Halo-2.25.0%2B-0ea5e9?style=flat-square&amp;logo=halo&amp;logoColor=white" alt="Halo 2.25.0+" />
+  <img src="https://img.shields.io/badge/Halo-2.28.1%2B-0ea5e9?style=flat-square&amp;logo=halo&amp;logoColor=white" alt="Halo 2.25.0+" />
   <img src="https://img.shields.io/badge/Java-21-ed8b00?style=flat-square&amp;logo=openjdk&amp;logoColor=white" alt="Java 21" />
   <img src="https://img.shields.io/badge/Vue-3.5-42b883?style=flat-square&amp;logo=vuedotjs&amp;logoColor=white" alt="Vue 3.5" />
   <img src="https://img.shields.io/badge/TypeScript-5.8-3178c6?style=flat-square&amp;logo=typescript&amp;logoColor=white" alt="TypeScript 5.8" />
@@ -237,7 +237,7 @@ GET /apis/api.schedule.calendar.sunny.dev/v1alpha1/entrycards/{name}
 
 ## 🧱 技术栈
 
-- 运行平台：Halo `>= 2.25.0`
+- 运行平台：Halo `>= 2.28.1`
 - 后端：Java 21、Gradle、Halo Plugin API
 - 控制台前端：Vue 3、TypeScript、Vite、Halo UI Components
 - 编辑器集成：Halo Rich Text Editor 扩展
@@ -287,9 +287,9 @@ build/libs
 
 ```bash
 cd ui
-pnpm install
-pnpm build
-pnpm test:unit
+npm exec --yes --package=pnpm@9.15.9 -- pnpm install
+npm exec --yes --package=pnpm@9.15.9 -- pnpm build
+npm exec --yes --package=pnpm@9.15.9 -- pnpm test:unit
 ```
 
 ## 🔐 安全报告
