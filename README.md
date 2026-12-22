@@ -5,7 +5,7 @@
 </div>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/Halo-2.28.1%2B-0ea5e9?style=flat-square&amp;logo=halo&amp;logoColor=white" alt="Halo 2.25.0+" />
+  <img src="https://img.shields.io/badge/Halo-2.28.1%2B-0ea5e9?style=flat-square&amp;logo=halo&amp;logoColor=white" alt="Halo 2.28.1+" />
   <img src="https://img.shields.io/badge/Java-21-ed8b00?style=flat-square&amp;logo=openjdk&amp;logoColor=white" alt="Java 21" />
   <img src="https://img.shields.io/badge/Vue-3.5-42b883?style=flat-square&amp;logo=vuedotjs&amp;logoColor=white" alt="Vue 3.5" />
   <img src="https://img.shields.io/badge/TypeScript-5.8-3178c6?style=flat-square&amp;logo=typescript&amp;logoColor=white" alt="TypeScript 5.8" />
@@ -47,7 +47,7 @@ Halo 默认并没有提供一套完整的日程日历能力。这个插件的目
 
 ### 📋 前置要求
 
-- Halo `>= 2.25.0`
+- Halo `>= 2.28.1`
 - JDK `21`
 
 ### 📦 安装与运行
