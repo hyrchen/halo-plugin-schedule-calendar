@@ -276,6 +276,7 @@ onBeforeUnmount(() => {
 </template>
 
 <style scoped lang="scss">
+@layer halo-plugins.schedule-calendar {
 .schedule-card-node-view {
   width: calc(100% - 1px);
   margin: 12px 0;
@@ -288,12 +289,12 @@ onBeforeUnmount(() => {
 }
 
 .schedule-card-node-view__panel--selected {
-  box-shadow: 0 0 0 1px color-mix(in srgb, var(--halo-primary-color, #4f46e5) 22%, transparent);
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--ui-color-primary, #4f46e5) 22%, transparent);
 }
 
 .schedule-card-node-view__panel--placeholder {
-  border: 1px solid var(--halo-border-color, #e5e7eb);
-  background: var(--halo-bg-color, #fff);
+  border: 1px solid var(--ui-color-border, #e5e7eb);
+  background: var(--ui-color-surface, #fff);
 }
 
 .schedule-card-node-view__state {
@@ -308,9 +309,9 @@ onBeforeUnmount(() => {
   display: grid;
   gap: 16px;
   padding: 18px;
-  border: 1px solid var(--halo-border-color, #e5e7eb);
+  border: 1px solid var(--ui-color-border, #e5e7eb);
   border-radius: 12px;
-  background: var(--halo-bg-color, #fff);
+  background: var(--ui-color-surface, #fff);
 }
 
 .schedule-card-node-view__selected-card-body {
@@ -343,7 +344,7 @@ onBeforeUnmount(() => {
 
 .entry-title {
   min-width: 0;
-  color: var(--halo-text-color, #111827);
+  color: var(--ui-color-foreground, #111827);
   font-size: 14px;
   font-weight: 600;
   line-height: 1.5;
@@ -365,8 +366,8 @@ onBeforeUnmount(() => {
   min-width: 0;
   padding: 4px 10px;
   border-radius: 999px;
-  background: var(--halo-bg-color-secondary, #f8fafc);
-  color: var(--halo-text-color-secondary, #6b7280);
+  background: var(--ui-color-surface-subtle, #f8fafc);
+  color: var(--ui-color-foreground-secondary, #6b7280);
   font-size: 12px;
   line-height: 1.5;
   word-break: break-word;
@@ -400,7 +401,7 @@ onBeforeUnmount(() => {
   justify-content: flex-start;
   gap: 8px;
   padding-top: 12px;
-  border-top: 1px solid var(--halo-border-color, #eef2f7);
+  border-top: 1px solid var(--ui-color-border, #eef2f7);
 }
 
 .schedule-card-node-view__state :deep(.empty) {
@@ -426,5 +427,6 @@ onBeforeUnmount(() => {
   .schedule-card-node-view__entity-actions :deep(button) {
     flex: 1 1 100%;
   }
+}
 }
 </style>

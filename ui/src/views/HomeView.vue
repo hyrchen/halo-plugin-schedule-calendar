@@ -22,6 +22,8 @@ import {
   VLoading,
   VModal,
   VPageHeader,
+  VPageShell,
+  VDatePickerDropdown,
   VStatusDot,
   VTabbar,
   VTag,
@@ -1875,7 +1877,7 @@ watch([weekViewMode, currentWeekStart, entries, loading, viewportWidth], () => {
 </script>
 
 <template>
-  <section class="schedule-view">
+  <VPageShell class="schedule-view">
     <VPageHeader title="日程日历">
       <template #icon>
         <IconCalendar class="mr-2 h-5 w-5" />
@@ -1946,13 +1948,13 @@ watch([weekViewMode, currentWeekStart, entries, loading, viewportWidth], () => {
           </div>
 
           <div class="week-toolbar__center">
-            <input
-              v-model="weekInput"
-              class="week-picker"
-              type="date"
-              @change="applyWeekInput"
-              @keyup.enter="applyWeekInput"
-            />
+            <VDatePickerDropdown v-model="weekInput" mode="date" locale="zh-CN" @select="applyWeekInput">
+              <template #trigger="{ open }">
+                <VButton :type="open ? 'secondary' : undefined">
+                  {{ weekInput || '选择日期' }}
+                </VButton>
+              </template>
+            </VDatePickerDropdown>
           </div>
 
           <div class="week-toolbar__current">
@@ -2319,12 +2321,12 @@ watch([weekViewMode, currentWeekStart, entries, loading, viewportWidth], () => {
         <div class="field-row">
           <label class="field">
             <span>开始时间</span>
-            <input v-model="form.startTimeLocal" type="datetime-local" />
+            <VDatePickerDropdown v-model="form.startTimeLocal" mode="datetime" locale="zh-CN" />
           </label>
 
           <label class="field">
             <span>结束时间</span>
-            <input v-model="form.endTimeLocal" type="datetime-local" />
+            <VDatePickerDropdown v-model="form.endTimeLocal" mode="datetime" locale="zh-CN" />
           </label>
         </div>
 
@@ -2347,7 +2349,7 @@ watch([weekViewMode, currentWeekStart, entries, loading, viewportWidth], () => {
 
           <label v-if="form.recurrenceFrequency !== 'NONE'" class="field">
             <span>截止日期</span>
-            <input v-model="form.recurrenceUntil" type="date" />
+            <VDatePickerDropdown v-model="form.recurrenceUntil" mode="date" locale="zh-CN" />
           </label>
         </div>
 
@@ -2600,10 +2602,11 @@ watch([weekViewMode, currentWeekStart, entries, loading, viewportWidth], () => {
       </template>
     </VModal>
 
-  </section>
+  </VPageShell>
 </template>
 
 <style scoped lang="scss">
+@layer halo-plugins.schedule-calendar {
 .schedule-view {
   padding: 0;
 }
@@ -2670,21 +2673,21 @@ watch([weekViewMode, currentWeekStart, entries, loading, viewportWidth], () => {
 .week-toolbar__range {
   font-size: 13px;
   font-weight: 600;
-  color: var(--halo-text-color, #111827);
+  color: var(--ui-color-foreground, #202020);
 }
 
 .week-picker {
   width: 160px;
   height: 40px;
   min-height: 40px;
-  border: 1px solid var(--halo-border-color, #d1d5db);
+  border: 1px solid var(--ui-color-border-strong, #d1d5d5);
   border-radius: 8px;
   padding: 8px 12px;
   line-height: 1.2;
   box-sizing: border-box;
   font: inherit;
-  color: var(--halo-text-color, #111827);
-  background: var(--halo-bg-color, #fff);
+  color: var(--ui-color-foreground, #202020);
+  background: var(--ui-color-surface, #fff);
 }
 
 .calendar-loading {
@@ -2730,7 +2733,7 @@ watch([weekViewMode, currentWeekStart, entries, loading, viewportWidth], () => {
   left: 0;
   background: linear-gradient(
     to right,
-    color-mix(in srgb, var(--halo-bg-color, #fff) 92%, transparent),
+    color-mix(in srgb, var(--ui-color-surface, #fff) 92%, transparent),
     transparent
   );
 }
@@ -2739,7 +2742,7 @@ watch([weekViewMode, currentWeekStart, entries, loading, viewportWidth], () => {
   right: 0;
   background: linear-gradient(
     to left,
-    color-mix(in srgb, var(--halo-bg-color, #fff) 92%, transparent),
+    color-mix(in srgb, var(--ui-color-surface, #fff) 92%, transparent),
     transparent
   );
 }
@@ -2758,9 +2761,9 @@ watch([weekViewMode, currentWeekStart, entries, loading, viewportWidth], () => {
 }
 
 .calendar-mobile-day {
-  border: 1px solid var(--halo-border-color, #e5e7eb);
+  border: 1px solid var(--ui-color-border, #e5e5e5);
   border-radius: 12px;
-  background: var(--halo-bg-color-secondary, #f8fafc);
+  background: var(--ui-color-surface-subtle, #f8f8f8);
   overflow: hidden;
 }
 
@@ -2770,7 +2773,7 @@ watch([weekViewMode, currentWeekStart, entries, loading, viewportWidth], () => {
   justify-content: space-between;
   gap: 12px;
   padding: 14px 16px;
-  border-bottom: 1px solid var(--halo-border-color, #e5e7eb);
+  border-bottom: 1px solid var(--ui-color-border, #e5e5e5);
 }
 
 .calendar-mobile-day__heading {
@@ -2780,7 +2783,7 @@ watch([weekViewMode, currentWeekStart, entries, loading, viewportWidth], () => {
 }
 
 .calendar-mobile-day__heading strong {
-  color: var(--halo-text-color, #111827);
+  color: var(--ui-color-foreground, #202020);
   font-size: 14px;
   font-weight: 700;
   line-height: 1.4;
@@ -2788,7 +2791,7 @@ watch([weekViewMode, currentWeekStart, entries, loading, viewportWidth], () => {
 
 .calendar-mobile-day__heading span {
   margin-top: 4px;
-  color: var(--halo-text-color-secondary, #6b7280);
+  color: var(--ui-color-foreground-secondary, #555);
   font-size: 12px;
   line-height: 1.4;
 }
@@ -2801,7 +2804,7 @@ watch([weekViewMode, currentWeekStart, entries, loading, viewportWidth], () => {
 
 .calendar-mobile-day__empty {
   padding: 18px 16px;
-  color: var(--halo-text-color-secondary, #6b7280);
+  color: var(--ui-color-foreground-secondary, #555);
   font-size: 13px;
 }
 
@@ -2811,7 +2814,7 @@ watch([weekViewMode, currentWeekStart, entries, loading, viewportWidth], () => {
   gap: 12px;
   padding: 12px;
   border-radius: 12px;
-  background: var(--halo-bg-color, #fff);
+  background: var(--ui-color-surface, #fff);
   box-shadow: 0 1px 2px rgba(15, 23, 42, 0.06);
 }
 
@@ -2835,7 +2838,7 @@ watch([weekViewMode, currentWeekStart, entries, loading, viewportWidth], () => {
 
 .calendar-mobile-block__title {
   min-width: 0;
-  color: var(--halo-text-color, #111827);
+  color: var(--ui-color-foreground, #202020);
   font-size: 14px;
   font-weight: 600;
   line-height: 1.5;
@@ -2844,7 +2847,7 @@ watch([weekViewMode, currentWeekStart, entries, loading, viewportWidth], () => {
 
 .calendar-mobile-block__time,
 .calendar-mobile-block__meta {
-  color: var(--halo-text-color-secondary, #6b7280);
+  color: var(--ui-color-foreground-secondary, #555);
   font-size: 12px;
   line-height: 1.5;
   word-break: break-word;
@@ -2856,7 +2859,7 @@ watch([weekViewMode, currentWeekStart, entries, loading, viewportWidth], () => {
   display: grid;
   grid-template-columns: 72px minmax(0, 1fr);
   width: max(100%, 1052px);
-  border: 1px solid var(--halo-border-color, #e5e7eb);
+  border: 1px solid var(--ui-color-border, #e5e5e5);
   border-radius: 12px;
   overflow: hidden;
 }
@@ -2866,15 +2869,15 @@ watch([weekViewMode, currentWeekStart, entries, loading, viewportWidth], () => {
   display: flex;
   justify-content: center;
   padding: 10px 12px;
-  background: var(--halo-bg-color-secondary, #f8fafc);
-  border-bottom: 1px solid var(--halo-border-color, #e5e7eb);
+  background: var(--ui-color-surface-subtle, #f8f8f8);
+  border-bottom: 1px solid var(--ui-color-border, #e5e5e5);
   box-sizing: border-box;
 }
 
 .time-column__header {
   align-items: center;
   font-size: 12px;
-  color: var(--halo-text-color-secondary, #6b7280);
+  color: var(--ui-color-foreground-secondary, #555);
 }
 
 .day-column__header {
@@ -2885,15 +2888,15 @@ watch([weekViewMode, currentWeekStart, entries, loading, viewportWidth], () => {
 
 .time-column__body,
 .day-column__body {
-  background: var(--halo-bg-color, #fff);
+  background: var(--ui-color-surface, #fff);
 }
 
 .time-column__slot {
   padding: 4px 10px 0 0;
   text-align: right;
   font-size: 12px;
-  color: var(--halo-text-color-tertiary, #9ca3af);
-  border-top: 1px solid var(--halo-border-color-soft, #f3f4f6);
+  color: var(--ui-color-foreground-subtle, #777);
+  border-top: 1px solid var(--ui-color-border, #e9e9e9);
 }
 
 .day-columns {
@@ -2902,17 +2905,17 @@ watch([weekViewMode, currentWeekStart, entries, loading, viewportWidth], () => {
 }
 
 .day-column {
-  border-left: 1px solid var(--halo-border-color, #e5e7eb);
+  border-left: 1px solid var(--ui-color-border, #e5e5e5);
 }
 
 .day-column__header strong {
-  color: var(--halo-text-color, #111827);
+  color: var(--ui-color-foreground, #202020);
 }
 
 .day-column__header span {
   margin-top: 4px;
   font-size: 12px;
-  color: var(--halo-text-color-secondary, #6b7280);
+  color: var(--ui-color-foreground-secondary, #555);
 }
 
 .day-column__body {
@@ -2930,8 +2933,8 @@ watch([weekViewMode, currentWeekStart, entries, loading, viewportWidth], () => {
     to bottom,
     transparent,
     transparent calc(56px - 1px),
-    var(--halo-border-color-soft, #f3f4f6) calc(56px - 1px),
-    var(--halo-border-color-soft, #f3f4f6) 56px
+    var(--ui-color-border, #e9e9e9) calc(56px - 1px),
+    var(--ui-color-border, #e9e9e9) 56px
   );
 }
 
@@ -2940,7 +2943,7 @@ watch([weekViewMode, currentWeekStart, entries, loading, viewportWidth], () => {
   left: 0;
   right: 0;
   height: 2px;
-  background: #ef4444;
+  background: var(--ui-color-danger, #ef4444);
   transform: translateY(-1px);
   z-index: 4;
   pointer-events: none;
@@ -2953,7 +2956,7 @@ watch([weekViewMode, currentWeekStart, entries, loading, viewportWidth], () => {
   width: 10px;
   height: 10px;
   border-radius: 999px;
-  background: #ef4444;
+  background: var(--ui-color-danger, #ef4444);
   box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.18);
   transform: translate(-50%, -50%);
 }
@@ -3023,7 +3026,7 @@ watch([weekViewMode, currentWeekStart, entries, loading, viewportWidth], () => {
 
 .entry-title {
   min-width: 0;
-  color: var(--halo-text-color, #111827);
+  color: var(--ui-color-foreground, #202020);
   font-size: 14px;
   font-weight: 600;
   line-height: 1.5;
@@ -3055,8 +3058,8 @@ watch([weekViewMode, currentWeekStart, entries, loading, viewportWidth], () => {
   min-width: 0;
   padding: 4px 10px;
   border-radius: 999px;
-  background: var(--halo-bg-color-secondary, #f8fafc);
-  color: var(--halo-text-color-secondary, #6b7280);
+  background: var(--ui-color-surface-subtle, #f8f8f8);
+  color: var(--ui-color-foreground-secondary, #555);
   font-size: 12px;
   line-height: 1.5;
   word-break: break-word;
@@ -3083,7 +3086,7 @@ watch([weekViewMode, currentWeekStart, entries, loading, viewportWidth], () => {
 }
 
 .entry-card-header__title {
-  color: var(--halo-text-color, #111827);
+  color: var(--ui-color-foreground, #202020);
   font-size: 18px;
   font-weight: 700;
   line-height: 1.4;
@@ -3120,7 +3123,7 @@ watch([weekViewMode, currentWeekStart, entries, loading, viewportWidth], () => {
   left: 12px;
   display: inline-flex;
   align-items: center;
-  color: var(--halo-text-color-secondary, #6b7280);
+  color: var(--ui-color-foreground-secondary, #555);
   transform: translateY(-50%);
   pointer-events: none;
 }
@@ -3129,10 +3132,10 @@ watch([weekViewMode, currentWeekStart, entries, loading, viewportWidth], () => {
   width: 100%;
   height: 40px;
   padding: 0 14px 0 38px;
-  border: 1px solid var(--halo-border-color, #d1d5db);
+  border: 1px solid var(--ui-color-border-strong, #d1d5d5);
   border-radius: 10px;
-  background: var(--halo-bg-color, #fff);
-  color: var(--halo-text-color, #111827);
+  background: var(--ui-color-surface, #fff);
+  color: var(--ui-color-foreground, #202020);
   font-size: 14px;
   line-height: 1.5;
   outline: none;
@@ -3143,12 +3146,12 @@ watch([weekViewMode, currentWeekStart, entries, loading, viewportWidth], () => {
 }
 
 .entry-search__input::placeholder {
-  color: var(--halo-text-color-secondary, #9ca3af);
+  color: var(--ui-color-foreground-subtle, #777);
 }
 
 .entry-search__input:focus {
-  border-color: color-mix(in srgb, var(--halo-primary-color, #4f46e5) 42%, var(--halo-border-color, #d1d5db));
-  box-shadow: 0 0 0 3px color-mix(in srgb, var(--halo-primary-color, #4f46e5) 14%, transparent);
+  border-color: color-mix(in srgb, var(--ui-color-primary, #4f46e5) 42%, var(--ui-color-border-strong, #d1d5d5));
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--ui-color-primary, #4f46e5) 14%, transparent);
 }
 
 .dialog-form {
@@ -3176,19 +3179,19 @@ watch([weekViewMode, currentWeekStart, entries, loading, viewportWidth], () => {
 .field span {
   font-size: 12px;
   font-weight: 600;
-  color: var(--halo-text-color-secondary, #6b7280);
+  color: var(--ui-color-foreground-secondary, #555);
 }
 
 .field input,
 .field select,
 .field textarea {
   width: 100%;
-  border: 1px solid var(--halo-border-color, #d1d5db);
+  border: 1px solid var(--ui-color-border-strong, #d1d5d5);
   border-radius: 8px;
   padding: 10px 12px;
   font: inherit;
-  color: var(--halo-text-color, #111827);
-  background: var(--halo-bg-color, #fff);
+  color: var(--ui-color-foreground, #202020);
+  background: var(--ui-color-surface, #fff);
 }
 
 .field textarea {
@@ -3207,9 +3210,9 @@ watch([weekViewMode, currentWeekStart, entries, loading, viewportWidth], () => {
   min-width: 136px;
   height: 40px;
   padding: 4px 10px 4px 4px;
-  border: 1px solid var(--halo-border-color, #d1d5db);
+  border: 1px solid var(--ui-color-border-strong, #d1d5d5);
   border-radius: 10px;
-  background: var(--halo-bg-color, #fff);
+  background: var(--ui-color-surface, #fff);
   cursor: pointer;
   font: inherit;
 }
@@ -3222,7 +3225,7 @@ watch([weekViewMode, currentWeekStart, entries, loading, viewportWidth], () => {
 }
 
 .color-picker__value {
-  color: var(--halo-text-color, #111827);
+  color: var(--ui-color-foreground, #202020);
   font-size: 12px;
   letter-spacing: 0.02em;
 }
@@ -3544,12 +3547,12 @@ watch([weekViewMode, currentWeekStart, entries, loading, viewportWidth], () => {
 }
 
 .batch-format-help {
-  background: #f8f9fa;
-  border: 1px solid #e9ecef;
+  background: var(--ui-color-surface-subtle, #f8f9fa);
+  border: 1px solid var(--ui-color-border, #e9ecef);
   border-radius: 6px;
   padding: 12px 16px;
   font-size: 13px;
-  color: #495057;
+  color: var(--ui-color-foreground-secondary, #495057);
 }
 
 .batch-format-help p {
@@ -3571,8 +3574,8 @@ watch([weekViewMode, currentWeekStart, entries, loading, viewportWidth], () => {
 }
 
 .batch-format-example {
-  background: #fff;
-  border: 1px solid #e9ecef;
+  background: var(--ui-color-surface, #fff);
+  border: 1px solid var(--ui-color-border, #e9ecef);
   border-radius: 4px;
   padding: 12px;
   font-family: 'SF Mono', 'Monaco', 'Menlo', 'Consolas', monospace;
@@ -3591,13 +3594,13 @@ watch([weekViewMode, currentWeekStart, entries, loading, viewportWidth], () => {
 .batch-preview__summary {
   margin: 0;
   font-size: 14px;
-  color: #495057;
+  color: var(--ui-color-foreground-secondary, #495057);
 }
 
 .batch-preview__table-wrapper {
   max-height: 400px;
   overflow-y: auto;
-  border: 1px solid #e9ecef;
+  border: 1px solid var(--ui-color-border, #e9ecef);
   border-radius: 6px;
 }
 
@@ -3611,11 +3614,11 @@ watch([weekViewMode, currentWeekStart, entries, loading, viewportWidth], () => {
 .batch-preview__table td {
   padding: 8px 12px;
   text-align: left;
-  border-bottom: 1px solid #e9ecef;
+  border-bottom: 1px solid var(--ui-color-border, #e9ecef);
 }
 
 .batch-preview__table th {
-  background: #f8f9fa;
+  background: var(--ui-color-surface-subtle, #f8f9fa);
   font-weight: 600;
   position: sticky;
   top: 0;
@@ -3627,21 +3630,21 @@ watch([weekViewMode, currentWeekStart, entries, loading, viewportWidth], () => {
 }
 
 .batch-preview__row--error {
-  background: #fff5f5;
+  background: color-mix(in srgb, var(--ui-color-danger, #dc3545) 8%, var(--ui-color-surface, #fff));
 }
 
 .batch-preview__error {
-  color: #dc3545;
+  color: var(--ui-color-danger, #dc3545);
   font-size: 12px;
 }
 
 .batch-preview__warning {
-  color: #ffc107;
+  color: var(--ui-color-warning, #ffc107);
   font-size: 12px;
 }
 
 .batch-preview__success {
-  color: #28a745;
+  color: var(--ui-color-success, #28a745);
 }
 
 .batch-result {
@@ -3654,11 +3657,11 @@ watch([weekViewMode, currentWeekStart, entries, loading, viewportWidth], () => {
   margin: 0;
   padding-left: 20px;
   font-size: 13px;
-  color: #dc3545;
+  color: var(--ui-color-danger, #dc3545);
 }
 
 .batch-result__errors li {
   margin-bottom: 4px;
 }
-
+}
 </style>

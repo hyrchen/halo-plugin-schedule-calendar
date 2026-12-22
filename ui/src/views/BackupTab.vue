@@ -405,6 +405,7 @@ onMounted(() => {
 </template>
 
 <style scoped>
+@layer halo-plugins.schedule-calendar {
 .backup-tab {
   display: grid;
   gap: 16px;
@@ -412,5 +413,6 @@ onMounted(() => {
 
 .backup-input {
   display: none;
+}
 }
 </style>

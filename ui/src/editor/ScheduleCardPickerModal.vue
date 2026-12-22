@@ -188,6 +188,7 @@ onBeforeUnmount(() => {
 </template>
 
 <style scoped lang="scss">
+@layer halo-plugins.schedule-calendar {
 .schedule-card-picker-modal {
   display: flex;
   flex-direction: column;
@@ -209,7 +210,7 @@ onBeforeUnmount(() => {
   left: 12px;
   display: inline-flex;
   align-items: center;
-  color: var(--halo-text-color-secondary, #6b7280);
+  color: var(--ui-color-foreground-secondary, #6b7280);
   transform: translateY(-50%);
   pointer-events: none;
 }
@@ -218,10 +219,10 @@ onBeforeUnmount(() => {
   width: 100%;
   height: 40px;
   padding: 0 14px 0 38px;
-  border: 1px solid var(--halo-border-color, #d1d5db);
+  border: 1px solid var(--ui-color-border, #d1d5db);
   border-radius: 10px;
-  background: var(--halo-bg-color, #fff);
-  color: var(--halo-text-color, #111827);
+  background: var(--ui-color-surface, #fff);
+  color: var(--ui-color-foreground, #111827);
   font-size: 14px;
   line-height: 1.5;
   outline: none;
@@ -232,17 +233,17 @@ onBeforeUnmount(() => {
 }
 
 .schedule-card-picker-modal__search-input::placeholder {
-  color: var(--halo-text-color-secondary, #9ca3af);
+  color: var(--ui-color-foreground-secondary, #9ca3af);
 }
 
 .schedule-card-picker-modal__search-input:focus {
-  border-color: color-mix(in srgb, var(--halo-primary-color, #4f46e5) 42%, var(--halo-border-color, #d1d5db));
-  box-shadow: 0 0 0 3px color-mix(in srgb, var(--halo-primary-color, #4f46e5) 14%, transparent);
+  border-color: color-mix(in srgb, var(--ui-color-primary, #4f46e5) 42%, var(--ui-color-border, #d1d5db));
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--ui-color-primary, #4f46e5) 14%, transparent);
 }
 
 .schedule-card-picker-modal__count {
   font-size: 12px;
-  color: var(--halo-text-color-secondary, #6b7280);
+  color: var(--ui-color-foreground-secondary, #6b7280);
 }
 
 .schedule-card-picker-modal__list {
@@ -256,9 +257,9 @@ onBeforeUnmount(() => {
   align-items: center;
   gap: 16px;
   padding: 14px 16px;
-  border: 1px solid var(--halo-border-color, #e5e7eb);
+  border: 1px solid var(--ui-color-border, #e5e7eb);
   border-radius: 12px;
-  background: var(--halo-bg-color, #fff);
+  background: var(--ui-color-surface, #fff);
 }
 
 .schedule-card-picker-modal__item-main {
@@ -308,7 +309,7 @@ onBeforeUnmount(() => {
 }
 
 .entry-detail {
-  color: var(--halo-text-color-secondary, #6b7280);
+  color: var(--ui-color-foreground-secondary, #6b7280);
   font-size: 12px;
   line-height: 1.5;
   word-break: break-word;
@@ -336,5 +337,6 @@ onBeforeUnmount(() => {
   .schedule-card-picker-modal__footer :deep(button) {
     width: 100%;
   }
+}
 }
 </style>
