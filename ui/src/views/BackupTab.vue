@@ -356,9 +356,9 @@ onMounted(() => {
       <VEntityContainer>
         <VEntity>
           <template #start>
-            <VEntityField title="导出备份">
+            <VEntityField max-width="100%" title="导出备份">
               <template #description>
-                导出当前插件设置和全部事项，生成一份可用于恢复的 JSON 文件。
+                <span class="backup-description">导出当前插件设置和全部事项，生成一份可用于恢复的 JSON 文件。</span>
               </template>
             </VEntityField>
           </template>
@@ -371,9 +371,9 @@ onMounted(() => {
 
         <VEntity>
           <template #start>
-            <VEntityField title="导入恢复">
+            <VEntityField max-width="100%" title="导入恢复">
               <template #description>
-                导入会覆盖当前插件设置，并按照备份内容同步事项数据。
+                <span class="backup-description">导入会覆盖当前插件设置，并按照备份内容同步事项数据。</span>
               </template>
             </VEntityField>
           </template>
@@ -409,6 +409,11 @@ onMounted(() => {
 .backup-tab {
   display: grid;
   gap: 16px;
+}
+
+.backup-description {
+  white-space: normal;
+  overflow-wrap: anywhere;
 }
 
 .backup-input {

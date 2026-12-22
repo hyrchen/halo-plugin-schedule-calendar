@@ -151,7 +151,8 @@ onBeforeUnmount(() => {
             @click="handleSelect(item)"
           >
             <span class="entry-dot" :style="{ background: item.color || '#3b82f6' }"></span>
-            <VEntityField :title="item.title">
+            <VEntityField max-width="100%">
+              <template #title><span class="entry-title">{{ item.title }}</span></template>
               <template #description>
                 <div class="entry-details">
                   <div
@@ -289,11 +290,17 @@ onBeforeUnmount(() => {
 }
 
 .schedule-card-picker-modal__item :deep(.entity-field-wrapper) {
-  width: 100%;
-  max-width: none;
+  min-width: 0;
+  flex: 1;
 }
 
-.schedule-card-picker-modal__item :deep(.entity-field-title) {
+.entry-title,
+.entry-details {
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+.entry-title {
   font-size: 14px;
   font-weight: 600;
 }
