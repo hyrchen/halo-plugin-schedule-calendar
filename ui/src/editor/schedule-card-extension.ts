@@ -43,6 +43,23 @@ export const ScheduleCardExtension = Node.create({
   draggable: true,
   selectable: true,
 
+  addHaloEditorMetadata() {
+    return {
+      ai: {
+        description: '文章正文中的 Halo 日程卡片，呈现已选本地事项的时间、地点与说明。',
+        exposure: 'available',
+        useWhen: ['作者需要在文章中展示一个已有的本地日程事项。'],
+        avoidWhen: ['目标事项来自只读外部 ICS 订阅源。'],
+        generation: { mode: 'read-only' },
+        examples: ['<div data-type="schedule-card" data-name="已有日程的资源名"></div>'],
+      },
+      structure: {
+        allowedParents: ['doc'],
+        description: '以独立块级节点插入；资源名对应本地 ScheduleEntry。',
+      },
+    }
+  },
+
   addAttributes() {
     return {
       name: { default: '' },
