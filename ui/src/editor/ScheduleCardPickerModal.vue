@@ -167,7 +167,7 @@ onBeforeUnmount(() => {
           </button>
 
           <div class="schedule-card-picker-modal__item-actions">
-            <VButton size="sm" type="secondary" @click="handleSelect(item)">选择</VButton>
+            <VButton size="sm" color="secondary" @click="handleSelect(item)">选择</VButton>
           </div>
         </div>
       </div>

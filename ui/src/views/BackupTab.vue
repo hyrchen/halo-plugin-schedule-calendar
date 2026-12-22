@@ -363,7 +363,7 @@ onMounted(() => {
             </VEntityField>
           </template>
           <template #end>
-            <VButton type="primary" :loading="exporting" :disabled="!canManageEntries" @click="exportBackup">
+            <VButton color="primary" :loading="exporting" :disabled="!canManageEntries" @click="exportBackup">
               下载备份文件
             </VButton>
           </template>

@@ -1886,7 +1886,7 @@ watch([weekViewMode, currentWeekStart, entries, loading, viewportWidth], () => {
         <VButton @click="copyPublicIcalLink">
           复制订阅链接
         </VButton>
-        <VButton type="secondary" @click="openPublicPage">
+        <VButton color="secondary" @click="openPublicPage">
           <template #icon>
             <IconExternalLinkLine />
           </template>
@@ -1950,7 +1950,7 @@ watch([weekViewMode, currentWeekStart, entries, loading, viewportWidth], () => {
           <div class="week-toolbar__center">
             <VDatePickerDropdown v-model="weekInput" mode="date" locale="zh-CN" @select="applyWeekInput">
               <template #trigger="{ open }">
-                <VButton :type="open ? 'secondary' : undefined">
+                <VButton :color="open ? 'secondary' : 'default'">
                   {{ weekInput || '选择日期' }}
                 </VButton>
               </template>
@@ -2122,13 +2122,13 @@ watch([weekViewMode, currentWeekStart, entries, loading, viewportWidth], () => {
 
             <div v-if="canManageEntries" class="entry-card-header__actions">
               <VButton
-                type="secondary"
+                color="secondary"
                 :loading="externalCalendarRefreshing"
                 @click="refreshExternalCalendars"
               >
                 刷新订阅
               </VButton>
-              <VButton type="secondary" @click="openCreateExternalCalendarDialog">
+              <VButton color="secondary" @click="openCreateExternalCalendarDialog">
                 <template #icon>
                   <IconAddCircle />
                 </template>
@@ -2219,13 +2219,13 @@ watch([weekViewMode, currentWeekStart, entries, loading, viewportWidth], () => {
             </div>
 
             <div v-if="canManageEntries" class="entry-card-header__actions">
-              <VButton type="secondary" @click="openBatchImportDialog">
+              <VButton color="secondary" @click="openBatchImportDialog">
                 <template #icon>
                   <IconAddCircle />
                 </template>
                 批量导入
               </VButton>
-              <VButton type="secondary" @click="openCreateDialog">
+              <VButton color="secondary" @click="openCreateDialog">
                 <template #icon>
                   <IconAddCircle />
                 </template>
@@ -2321,12 +2321,24 @@ watch([weekViewMode, currentWeekStart, entries, loading, viewportWidth], () => {
         <div class="field-row">
           <label class="field">
             <span>开始时间</span>
-            <VDatePickerDropdown v-model="form.startTimeLocal" mode="datetime" locale="zh-CN" />
+            <VDatePickerDropdown v-model="form.startTimeLocal" mode="datetime" locale="zh-CN">
+              <template #trigger="{ open }">
+                <VButton :color="open ? 'secondary' : 'default'">
+                  {{ form.startTimeLocal || '选择开始时间' }}
+                </VButton>
+              </template>
+            </VDatePickerDropdown>
           </label>
 
           <label class="field">
             <span>结束时间</span>
-            <VDatePickerDropdown v-model="form.endTimeLocal" mode="datetime" locale="zh-CN" />
+            <VDatePickerDropdown v-model="form.endTimeLocal" mode="datetime" locale="zh-CN">
+              <template #trigger="{ open }">
+                <VButton :color="open ? 'secondary' : 'default'">
+                  {{ form.endTimeLocal || '选择结束时间' }}
+                </VButton>
+              </template>
+            </VDatePickerDropdown>
           </label>
         </div>
 
@@ -2349,7 +2361,13 @@ watch([weekViewMode, currentWeekStart, entries, loading, viewportWidth], () => {
 
           <label v-if="form.recurrenceFrequency !== 'NONE'" class="field">
             <span>截止日期</span>
-            <VDatePickerDropdown v-model="form.recurrenceUntil" mode="date" locale="zh-CN" />
+            <VDatePickerDropdown v-model="form.recurrenceUntil" mode="date" locale="zh-CN">
+              <template #trigger="{ open }">
+                <VButton :color="open ? 'secondary' : 'default'">
+                  {{ form.recurrenceUntil || '选择截止日期' }}
+                </VButton>
+              </template>
+            </VDatePickerDropdown>
           </label>
         </div>
 
@@ -2384,7 +2402,7 @@ watch([weekViewMode, currentWeekStart, entries, loading, viewportWidth], () => {
       <template #footer>
         <div class="modal-footer">
           <VButton @click="closeDialog">取消</VButton>
-          <VButton type="primary" :loading="saving" @click="submitEntry">
+          <VButton color="primary" :loading="saving" @click="submitEntry">
             {{ dialogSubmitLabel }}
           </VButton>
         </div>
@@ -2450,7 +2468,7 @@ watch([weekViewMode, currentWeekStart, entries, loading, viewportWidth], () => {
       <template #footer>
         <div class="modal-footer">
           <VButton @click="closeExternalCalendarDialog">取消</VButton>
-          <VButton type="primary" :loading="externalCalendarSaving" @click="submitExternalCalendar">
+          <VButton color="primary" :loading="externalCalendarSaving" @click="submitExternalCalendar">
             {{ externalCalendarDialogSubmitLabel }}
           </VButton>
         </div>
@@ -2582,7 +2600,7 @@ watch([weekViewMode, currentWeekStart, entries, loading, viewportWidth], () => {
           </VButton>
           <VButton
             v-if="batchImportStep === 'input'"
-            type="primary"
+            color="primary"
             @click="previewBatchImport"
           >
             解析预览
@@ -2592,7 +2610,7 @@ watch([weekViewMode, currentWeekStart, entries, loading, viewportWidth], () => {
           </VButton>
           <VButton
             v-if="batchImportStep === 'preview'"
-            type="primary"
+            color="primary"
             :loading="batchImportLoading"
             @click="submitBatchImport"
           >

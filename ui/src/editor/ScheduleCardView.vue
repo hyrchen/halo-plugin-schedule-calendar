@@ -225,7 +225,7 @@ onBeforeUnmount(() => {
           <VEmpty title="日程卡片" :message="summaryText">
             <template #actions>
               <div class="schedule-card-node-view__actions schedule-card-node-view__actions--center">
-                <VButton type="secondary" @click="openPicker">选择日程</VButton>
+                <VButton color="secondary" @click="openPicker">选择日程</VButton>
               </div>
             </template>
           </VEmpty>
@@ -258,7 +258,7 @@ onBeforeUnmount(() => {
             </div>
 
             <div class="schedule-card-node-view__entity-actions">
-              <VButton size="sm" type="secondary" @click="openPicker">选择日程</VButton>
+              <VButton size="sm" color="secondary" @click="openPicker">选择日程</VButton>
               <VButton size="sm" @click="handleReset">清空</VButton>
             </div>
           </div>
