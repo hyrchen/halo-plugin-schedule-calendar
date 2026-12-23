@@ -8,7 +8,7 @@ overrides:
   '@eslint/plugin-kit': 0.3.5
   ajv@^6.0.0: 6.14.0
   ajv@^8.0.0: 8.18.0
-  axios: 1.20.0
+  axios: 1.21.0
   brace-expansion@^1.0.0: 1.1.13
   brace-expansion@^2.0.0: 2.0.3
   esbuild: 0.25.12
@@ -31,19 +31,19 @@ importers:
     dependencies:
       '@halo-dev/api-client':
         specifier: 2.28.0
-        version: 2.28.0(axios@1.20.0)
+        version: 2.28.0(axios@1.21.0)
       '@halo-dev/components':
         specifier: 2.28.0
         version: 2.28.0(vue-router@5.6.1(@rsbuild/core@1.3.22)(@rspack/core@1.3.12(@swc/helpers@0.5.24))(@vue/compiler-sfc@3.5.48)(esbuild@0.25.12)(rolldown@1.5.1)(rollup@4.60.1)(vite@8.4.5(@types/node@20.19.1)(esbuild@0.25.12)(jiti@2.4.2)(sass@1.89.2)(terser@5.43.0))(vue@3.5.41(typescript@5.8.3))(webpack@5.105.4(esbuild@0.25.12)))(vue@3.5.41(typescript@5.8.3))
       '@halo-dev/richtext-editor':
         specifier: 2.28.0
-        version: 2.28.0(@tiptap/extension-collaboration@3.35.0(@tiptap/core@3.35.0(@tiptap/pm@3.35.0))(@tiptap/pm@3.35.0)(@tiptap/y-tiptap@3.3.3(prosemirror-model@1.26.0)(prosemirror-state@1.4.4)(prosemirror-view@1.45.0)(y-protocols@1.0.7(yjs@13.6.33))(yjs@13.6.33))(yjs@13.6.33))(axios@1.20.0)(prosemirror-model@1.26.0)(prosemirror-state@1.4.4)(prosemirror-view@1.45.0)(vue-router@5.6.1(@rsbuild/core@1.3.22)(@rspack/core@1.3.12(@swc/helpers@0.5.24))(@vue/compiler-sfc@3.5.48)(esbuild@0.25.12)(rolldown@1.5.1)(rollup@4.60.1)(vite@8.4.5(@types/node@20.19.1)(esbuild@0.25.12)(jiti@2.4.2)(sass@1.89.2)(terser@5.43.0))(vue@3.5.41(typescript@5.8.3))(webpack@5.105.4(esbuild@0.25.12)))(vue@3.5.41(typescript@5.8.3))(y-protocols@1.0.7(yjs@13.6.33))(yjs@13.6.33)
+        version: 2.28.0(@tiptap/extension-collaboration@3.35.0(@tiptap/core@3.35.0(@tiptap/pm@3.35.0))(@tiptap/pm@3.35.0)(@tiptap/y-tiptap@3.3.3(prosemirror-model@1.26.0)(prosemirror-state@1.4.4)(prosemirror-view@1.45.0)(y-protocols@1.0.7(yjs@13.6.33))(yjs@13.6.33))(yjs@13.6.33))(axios@1.21.0)(prosemirror-model@1.26.0)(prosemirror-state@1.4.4)(prosemirror-view@1.45.0)(vue-router@5.6.1(@rsbuild/core@1.3.22)(@rspack/core@1.3.12(@swc/helpers@0.5.24))(@vue/compiler-sfc@3.5.48)(esbuild@0.25.12)(rolldown@1.5.1)(rollup@4.60.1)(vite@8.4.5(@types/node@20.19.1)(esbuild@0.25.12)(jiti@2.4.2)(sass@1.89.2)(terser@5.43.0))(vue@3.5.41(typescript@5.8.3))(webpack@5.105.4(esbuild@0.25.12)))(vue@3.5.41(typescript@5.8.3))(y-protocols@1.0.7(yjs@13.6.33))(yjs@13.6.33)
       '@halo-dev/ui-shared':
         specifier: 2.28.0
-        version: 2.28.0(@tiptap/pm@3.35.0)(axios@1.20.0)(vue-router@5.6.1(@rsbuild/core@1.3.22)(@rspack/core@1.3.12(@swc/helpers@0.5.24))(@vue/compiler-sfc@3.5.48)(esbuild@0.25.12)(rolldown@1.5.1)(rollup@4.60.1)(vite@8.4.5(@types/node@20.19.1)(esbuild@0.25.12)(jiti@2.4.2)(sass@1.89.2)(terser@5.43.0))(vue@3.5.41(typescript@5.8.3))(webpack@5.105.4(esbuild@0.25.12)))(vue@3.5.41(typescript@5.8.3))
+        version: 2.28.0(@tiptap/pm@3.35.0)(axios@1.21.0)(vue-router@5.6.1(@rsbuild/core@1.3.22)(@rspack/core@1.3.12(@swc/helpers@0.5.24))(@vue/compiler-sfc@3.5.48)(esbuild@0.25.12)(rolldown@1.5.1)(rollup@4.60.1)(vite@8.4.5(@types/node@20.19.1)(esbuild@0.25.12)(jiti@2.4.2)(sass@1.89.2)(terser@5.43.0))(vue@3.5.41(typescript@5.8.3))(webpack@5.105.4(esbuild@0.25.12)))(vue@3.5.41(typescript@5.8.3))
       axios:
-        specifier: 1.20.0
-        version: 1.20.0
+        specifier: 1.21.0
+        version: 1.21.0
       vue:
         specifier: 3.5.41
         version: 3.5.41(typescript@5.8.3)
@@ -56,7 +56,7 @@ importers:
         version: 2.28.0
       '@halo-dev/ui-plugin-bundler-kit':
         specifier: 2.28.0
-        version: 2.28.0(@rsbuild/core@1.3.22)(@rsbuild/plugin-vue@1.0.7(@rsbuild/core@1.3.22)(@vue/compiler-sfc@3.5.48)(esbuild@0.25.12)(vue@3.5.41(typescript@5.8.3)))(@vitejs/plugin-vue@6.1.2(vite@8.4.5(@types/node@20.19.1)(esbuild@0.25.12)(jiti@2.4.2)(sass@1.89.2)(terser@5.43.0))(vue@3.5.41(typescript@5.8.3)))(axios@1.20.0)(vite@8.4.5(@types/node@20.19.1)(esbuild@0.25.12)(jiti@2.4.2)(sass@1.89.2)(terser@5.43.0))
+        version: 2.28.0(@rsbuild/core@1.3.22)(@rsbuild/plugin-vue@1.0.7(@rsbuild/core@1.3.22)(@vue/compiler-sfc@3.5.48)(esbuild@0.25.12)(vue@3.5.41(typescript@5.8.3)))(@vitejs/plugin-vue@6.1.2(vite@8.4.5(@types/node@20.19.1)(esbuild@0.25.12)(jiti@2.4.2)(sass@1.89.2)(terser@5.43.0))(vue@3.5.41(typescript@5.8.3)))(axios@1.21.0)(vite@8.4.5(@types/node@20.19.1)(esbuild@0.25.12)(jiti@2.4.2)(sass@1.89.2)(terser@5.43.0))
       '@tsconfig/node20':
         specifier: ^20.1.6
         version: 20.1.6
@@ -404,7 +404,7 @@ packages:
   '@halo-dev/api-client@2.28.0':
     resolution: {integrity: sha512-eDPGrovKA5eZ1WyN/d0pVb3dH1qunlsES1Y9Og0X3o8t+7pQnm0zrIvFicycObo1G3gb45v036aLsXySom6QOg==}
     peerDependencies:
-      axios: 1.20.0
+      axios: 1.21.0
 
   '@halo-dev/components@2.28.0':
     resolution: {integrity: sha512-6PWhwFuc28llHUh3moh9EQ688paLkN5l1r28T86eMNXKGOi98pL51fztX46zZLz4Cb/bFWoUFBaAWN96a0zc3A==}
@@ -1624,8 +1624,8 @@ packages:
   asynckit@0.4.0:
     resolution: {integrity: sha512-Oei9OH4tRh0YqU3GxhX79dM/mwVgvbZJaSNaRk+bshkj0S5cfHcgYakreBjrHwatXKbz+IoIdYLxrKim2MjW0Q==}
 
-  axios@1.20.0:
-    resolution: {integrity: sha512-r8aOh8j9cGKpgQAqpzrUHnSIc6a59Y3Xf/cv8sy1DrHCkZHzQGEuoq1tARk6qSyDdtQGSDgpb9kFlruzPvrgwg==}
+  axios@1.21.0:
+    resolution: {integrity: sha512-YCzXMB53Q9PZBsh7yN7wtapit4WepwcHS2fP8QhGsBxSz5YtgYobV7GGlWlAJi+RxfU77GQTQi2DSLUma42EYA==}
 
   balanced-match@1.0.2:
     resolution: {integrity: sha512-3oSeUO0TMV67hN1AmbXsK4yaqU7tjiHlbxRDZOpH0KW9+CeX4bRAaX0Anxt0tx2MrpRpWwQaPwIlISEJhYU5Pw==}
@@ -3373,9 +3373,9 @@ snapshots:
       '@floating-ui/utils': 0.2.13
       vue: 3.5.41(typescript@5.8.3)
 
-  '@halo-dev/api-client@2.28.0(axios@1.20.0)':
+  '@halo-dev/api-client@2.28.0(axios@1.21.0)':
     dependencies:
-      axios: 1.20.0
+      axios: 1.21.0
       qs: 6.15.0
 
   '@halo-dev/components@2.28.0(vue-router@5.6.1(@rsbuild/core@1.3.22)(@rspack/core@1.3.12(@swc/helpers@0.5.24))(@vue/compiler-sfc@3.5.48)(esbuild@0.25.12)(rolldown@1.5.1)(rollup@4.60.1)(vite@8.4.5(@types/node@20.19.1)(esbuild@0.25.12)(jiti@2.4.2)(sass@1.89.2)(terser@5.43.0))(vue@3.5.41(typescript@5.8.3))(webpack@5.105.4(esbuild@0.25.12)))(vue@3.5.41(typescript@5.8.3))':
@@ -3392,13 +3392,13 @@ snapshots:
 
   '@halo-dev/design-tokens@2.28.0': {}
 
-  '@halo-dev/richtext-editor@2.28.0(@tiptap/extension-collaboration@3.35.0(@tiptap/core@3.35.0(@tiptap/pm@3.35.0))(@tiptap/pm@3.35.0)(@tiptap/y-tiptap@3.3.3(prosemirror-model@1.26.0)(prosemirror-state@1.4.4)(prosemirror-view@1.45.0)(y-protocols@1.0.7(yjs@13.6.33))(yjs@13.6.33))(yjs@13.6.33))(axios@1.20.0)(prosemirror-model@1.26.0)(prosemirror-state@1.4.4)(prosemirror-view@1.45.0)(vue-router@5.6.1(@rsbuild/core@1.3.22)(@rspack/core@1.3.12(@swc/helpers@0.5.24))(@vue/compiler-sfc@3.5.48)(esbuild@0.25.12)(rolldown@1.5.1)(rollup@4.60.1)(vite@8.4.5(@types/node@20.19.1)(esbuild@0.25.12)(jiti@2.4.2)(sass@1.89.2)(terser@5.43.0))(vue@3.5.41(typescript@5.8.3))(webpack@5.105.4(esbuild@0.25.12)))(vue@3.5.41(typescript@5.8.3))(y-protocols@1.0.7(yjs@13.6.33))(yjs@13.6.33)':
+  '@halo-dev/richtext-editor@2.28.0(@tiptap/extension-collaboration@3.35.0(@tiptap/core@3.35.0(@tiptap/pm@3.35.0))(@tiptap/pm@3.35.0)(@tiptap/y-tiptap@3.3.3(prosemirror-model@1.26.0)(prosemirror-state@1.4.4)(prosemirror-view@1.45.0)(y-protocols@1.0.7(yjs@13.6.33))(yjs@13.6.33))(yjs@13.6.33))(axios@1.21.0)(prosemirror-model@1.26.0)(prosemirror-state@1.4.4)(prosemirror-view@1.45.0)(vue-router@5.6.1(@rsbuild/core@1.3.22)(@rspack/core@1.3.12(@swc/helpers@0.5.24))(@vue/compiler-sfc@3.5.48)(esbuild@0.25.12)(rolldown@1.5.1)(rollup@4.60.1)(vite@8.4.5(@types/node@20.19.1)(esbuild@0.25.12)(jiti@2.4.2)(sass@1.89.2)(terser@5.43.0))(vue@3.5.41(typescript@5.8.3))(webpack@5.105.4(esbuild@0.25.12)))(vue@3.5.41(typescript@5.8.3))(y-protocols@1.0.7(yjs@13.6.33))(yjs@13.6.33)':
     dependencies:
       '@floating-ui/dom': 1.8.1
-      '@halo-dev/api-client': 2.28.0(axios@1.20.0)
+      '@halo-dev/api-client': 2.28.0(axios@1.21.0)
       '@halo-dev/components': 2.28.0(vue-router@5.6.1(@rsbuild/core@1.3.22)(@rspack/core@1.3.12(@swc/helpers@0.5.24))(@vue/compiler-sfc@3.5.48)(esbuild@0.25.12)(rolldown@1.5.1)(rollup@4.60.1)(vite@8.4.5(@types/node@20.19.1)(esbuild@0.25.12)(jiti@2.4.2)(sass@1.89.2)(terser@5.43.0))(vue@3.5.41(typescript@5.8.3))(webpack@5.105.4(esbuild@0.25.12)))(vue@3.5.41(typescript@5.8.3))
       '@halo-dev/content-css': 2.28.0
-      '@halo-dev/ui-shared': 2.28.0(@tiptap/pm@3.35.0)(axios@1.20.0)(vue-router@5.6.1(@rsbuild/core@1.3.22)(@rspack/core@1.3.12(@swc/helpers@0.5.24))(@vue/compiler-sfc@3.5.48)(esbuild@0.25.12)(rolldown@1.5.1)(rollup@4.60.1)(vite@8.4.5(@types/node@20.19.1)(esbuild@0.25.12)(jiti@2.4.2)(sass@1.89.2)(terser@5.43.0))(vue@3.5.41(typescript@5.8.3))(webpack@5.105.4(esbuild@0.25.12)))(vue@3.5.41(typescript@5.8.3))
+      '@halo-dev/ui-shared': 2.28.0(@tiptap/pm@3.35.0)(axios@1.21.0)(vue-router@5.6.1(@rsbuild/core@1.3.22)(@rspack/core@1.3.12(@swc/helpers@0.5.24))(@vue/compiler-sfc@3.5.48)(esbuild@0.25.12)(rolldown@1.5.1)(rollup@4.60.1)(vite@8.4.5(@types/node@20.19.1)(esbuild@0.25.12)(jiti@2.4.2)(sass@1.89.2)(terser@5.43.0))(vue@3.5.41(typescript@5.8.3))(webpack@5.105.4(esbuild@0.25.12)))(vue@3.5.41(typescript@5.8.3))
       '@tiptap/core': 3.35.0(@tiptap/pm@3.35.0)
       '@tiptap/extension-audio': 3.35.0(@tiptap/core@3.35.0(@tiptap/pm@3.35.0))
       '@tiptap/extension-blockquote': 3.35.0(@tiptap/core@3.35.0(@tiptap/pm@3.35.0))(@tiptap/pm@3.35.0)
@@ -3452,9 +3452,9 @@ snapshots:
       - y-protocols
       - yjs
 
-  '@halo-dev/ui-plugin-bundler-kit@2.28.0(@rsbuild/core@1.3.22)(@rsbuild/plugin-vue@1.0.7(@rsbuild/core@1.3.22)(@vue/compiler-sfc@3.5.48)(esbuild@0.25.12)(vue@3.5.41(typescript@5.8.3)))(@vitejs/plugin-vue@6.1.2(vite@8.4.5(@types/node@20.19.1)(esbuild@0.25.12)(jiti@2.4.2)(sass@1.89.2)(terser@5.43.0))(vue@3.5.41(typescript@5.8.3)))(axios@1.20.0)(vite@8.4.5(@types/node@20.19.1)(esbuild@0.25.12)(jiti@2.4.2)(sass@1.89.2)(terser@5.43.0))':
+  '@halo-dev/ui-plugin-bundler-kit@2.28.0(@rsbuild/core@1.3.22)(@rsbuild/plugin-vue@1.0.7(@rsbuild/core@1.3.22)(@vue/compiler-sfc@3.5.48)(esbuild@0.25.12)(vue@3.5.41(typescript@5.8.3)))(@vitejs/plugin-vue@6.1.2(vite@8.4.5(@types/node@20.19.1)(esbuild@0.25.12)(jiti@2.4.2)(sass@1.89.2)(terser@5.43.0))(vue@3.5.41(typescript@5.8.3)))(axios@1.21.0)(vite@8.4.5(@types/node@20.19.1)(esbuild@0.25.12)(jiti@2.4.2)(sass@1.89.2)(terser@5.43.0))':
     dependencies:
-      '@halo-dev/api-client': 2.28.0(axios@1.20.0)
+      '@halo-dev/api-client': 2.28.0(axios@1.21.0)
       es-module-lexer: 2.3.2
       exsolve: 1.3.1
       js-yaml: 4.1.1
@@ -3468,9 +3468,9 @@ snapshots:
     transitivePeerDependencies:
       - axios
 
-  '@halo-dev/ui-shared@2.28.0(@tiptap/pm@3.35.0)(axios@1.20.0)(vue-router@5.6.1(@rsbuild/core@1.3.22)(@rspack/core@1.3.12(@swc/helpers@0.5.24))(@vue/compiler-sfc@3.5.48)(esbuild@0.25.12)(rolldown@1.5.1)(rollup@4.60.1)(vite@8.4.5(@types/node@20.19.1)(esbuild@0.25.12)(jiti@2.4.2)(sass@1.89.2)(terser@5.43.0))(vue@3.5.41(typescript@5.8.3))(webpack@5.105.4(esbuild@0.25.12)))(vue@3.5.41(typescript@5.8.3))':
+  '@halo-dev/ui-shared@2.28.0(@tiptap/pm@3.35.0)(axios@1.21.0)(vue-router@5.6.1(@rsbuild/core@1.3.22)(@rspack/core@1.3.12(@swc/helpers@0.5.24))(@vue/compiler-sfc@3.5.48)(esbuild@0.25.12)(rolldown@1.5.1)(rollup@4.60.1)(vite@8.4.5(@types/node@20.19.1)(esbuild@0.25.12)(jiti@2.4.2)(sass@1.89.2)(terser@5.43.0))(vue@3.5.41(typescript@5.8.3))(webpack@5.105.4(esbuild@0.25.12)))(vue@3.5.41(typescript@5.8.3))':
     dependencies:
-      '@halo-dev/api-client': 2.28.0(axios@1.20.0)
+      '@halo-dev/api-client': 2.28.0(axios@1.21.0)
       '@tiptap/core': 3.35.0(@tiptap/pm@3.35.0)
       mitt: 3.0.1
       vue: 3.5.41(typescript@5.8.3)
@@ -4683,7 +4683,7 @@ snapshots:
 
   asynckit@0.4.0: {}
 
-  axios@1.20.0:
+  axios@1.21.0:
     dependencies:
       follow-redirects: 1.16.3
       form-data: 4.0.5
