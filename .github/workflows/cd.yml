@@ -15,5 +15,5 @@ jobs:
       halo-pat: ${{ secrets.HALO_PAT }}
     with:
       ui-path: ui
-      app-id: app-Qxhpp
+      app-id: app-1ubowut0
       sync-github-readme: true
