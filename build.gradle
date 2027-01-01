@@ -1,3 +1,31 @@
+buildscript {
+    // 插件构建类路径（halo devtools、node-gradle 等）会带入旧版传递依赖，
+    // 统一提升到已修复安全漏洞的版本，避免构建期依赖告警。
+    configurations.classpath {
+        resolutionStrategy {
+            force(
+                    'com.fasterxml.jackson.core:jackson-core:2.21.8',
+                    'com.fasterxml.jackson.core:jackson-databind:2.21.8',
+                    'com.fasterxml.jackson.core:jackson-annotations:2.22',
+                    'com.fasterxml.jackson.dataformat:jackson-dataformat-yaml:2.21.8',
+                    'com.fasterxml.jackson.datatype:jackson-datatype-guava:2.21.8',
+                    'com.fasterxml.jackson.datatype:jackson-datatype-jsr310:2.21.8',
+                    'com.fasterxml.jackson.datatype:jackson-datatype-joda:2.21.8',
+                    'com.github.jknack:handlebars:4.6.1',
+                    'com.google.guava:guava:33.7.2-jre',
+                    'org.apache.commons:commons-lang3:3.22.0',
+                    'org.apache.httpcomponents.client5:httpclient5:5.7',
+                    'org.apache.httpcomponents.core5:httpcore5:5.5.1',
+                    'org.apache.httpcomponents.core5:httpcore5-h2:5.5.1',
+                    'org.bouncycastle:bcprov-jdk18on:1.87',
+                    'org.bouncycastle:bcpkix-jdk18on:1.87',
+                    'org.bouncycastle:bcutil-jdk18on:1.87',
+                    'org.mozilla:rhino:1.7.14.1'
+            )
+        }
+    }
+}
+
 plugins {
     id 'java'
     id "io.freefair.lombok" version "9.2.0"
@@ -21,6 +49,11 @@ repositories {
 
 dependencies {
     implementation platform('run.halo.tools.platform:plugin:2.28.0')
+    constraints {
+        // Halo API 传递引入的 r2dbc-postgresql 仍依赖存在漏洞的 SCRAM 3.2
+        implementation 'com.ongres.scram:scram-client:3.4'
+        implementation 'com.ongres.scram:scram-common:3.4'
+    }
     compileOnly 'run.halo.app:api'
     testImplementation 'run.halo.app:api'
     testImplementation 'org.springframework.boot:spring-boot-starter-test'
